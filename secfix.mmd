@@ -1,0 +1,12 @@
+---
+config:
+  theme: neo
+---
+flowchart LR
+    A[domains.csv<br/>~20 companies] --> B[ingest.py<br/>normalise + dedupe + fetch homepage]
+    B --> C[(SQLite: accounts<br/>single source of truth)]
+    C --> D[score.py<br/>rules score + LLM 'why now']
+    D -->|write score + why_now back| C
+    C --> E[brief.py<br/>top 5 only → LLM JSON brief + proposal]
+    E -->|write brief back| C
+    C --> F[Outputs<br/>call_list_today.csv + AE briefs .md]
