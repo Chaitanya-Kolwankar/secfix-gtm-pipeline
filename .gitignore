@@ -4,3 +4,8 @@ __pycache__/
 data/*.db
 out/
 Claude outputs/
+
+# private notes and talking points (kept local)
+CLAUDE.md
+LOOM_SCRIPT.md
+deliverables/
