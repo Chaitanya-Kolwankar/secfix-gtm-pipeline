@@ -35,6 +35,7 @@ NEXT_STEPS = [
     ("CRM sync", "Push score, why-now and the brief link into HubSpot company properties (dedupe on domain)."),
     ("Live signals", "Security and compliance hiring from careers pages, then funding and expansion news."),
     ("Alerts and routing", "Route each account to the right rep and send the daily list to Slack."),
+    ("Feedback loop", "Log what happens to every account and re-weight the score each week from what booked meetings."),
 ]
 INDUSTRY_CLASS = {"fintech": "p-blue", "insurtech": "p-blue", "health": "p-green", "automotive": "p-amber"}
 
@@ -452,7 +453,7 @@ def make_notes(accts: list[dict], st: dict) -> list[str]:
         f"{g('rows_in')} domains go in; {g('duplicates_removed')} are duplicates I added on purpose: www, https, a trailing path. Scoring is plain rules, and every point has a reason. The model is {prov}, and one setting swaps it. Everything lands in one SQLite table keyed on domain.",
         f"I press Run pipeline. {g('rows_in')} rows in, {g('duplicates_removed')} duplicates drop out, leaving {g('unique')} accounts. {fails}. Then scoring, then {g('briefs_written')} briefs for the top accounts.{elapsed}",
         f"{topn} is first with a score of {top.get('score', '?')}: {reasons}. Every row shows its reasons. {g('trust_pages')} of {g('unique')} have a public trust page. I can filter to DACH or no trust page, and click a row for details.",
-        f"This is what the AE gets for {(b0.get('name') or b0['domain']) if b0 else 'the top account'}: likely frameworks ({fw}), reasoning, three talking points and a first email, using only facts from the website. To be upfront, these are public companies standing in for a CRM. Next I'd sync to HubSpot, add live signals like security hiring, and send the daily list to Slack.",
+        f"This is what the AE gets for {(b0.get('name') or b0['domain']) if b0 else 'the top account'}: likely frameworks ({fw}), reasoning, three talking points and a first email, using only facts from the website. To be upfront, these are public companies standing in for a CRM. Next I'd sync to HubSpot, send the daily list to Slack, and re-weight the score each week from what booked meetings.",
     ]
 
 

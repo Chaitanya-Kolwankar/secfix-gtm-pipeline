@@ -87,6 +87,8 @@ On 20 public European B2B software companies (pretend accounts; there is no CRM 
    (private-app token, dedupe on domain).
 2. **Live signals:** security/compliance hiring from careers pages, then funding and expansion news.
 3. **Alerts and routing:** route each account to the right rep and send the daily list to Slack.
+4. **Feedback loop:** log what happens to every account (reply, meeting, won/lost), report which score
+   reasons actually booked meetings, and re-weight the score each week from that.
 
 ## Later
 
